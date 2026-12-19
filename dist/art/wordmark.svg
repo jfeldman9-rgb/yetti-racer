@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="348" viewBox="0 0 650 348">
+<defs>
+ <linearGradient id="snow" x2="0" y2="1"><stop stop-color="white"/><stop offset=".5" stop-color="white"/><stop offset=".515" stop-color="#d7f4ff"/><stop offset="1" stop-color="#87d7ff"/></linearGradient>
+ <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fff782"/><stop offset=".47" stop-color="#ffde33"/><stop offset=".49" stop-color="#ffcc14"/><stop offset="1" stop-color="#ff8d00"/></linearGradient>
+ <path id="Y" d="M0 0H49L62 45 85 0H126L83 85V134H37V84Z"/>
+ <path id="E" d="M0 0H110L107 31H42V51H100L96 80H42V103H109L105 134H0Z"/>
+ <path id="T" d="M0 0H115V35H79V134H36V35H0Z"/>
+ <path id="R" fill-rule="evenodd" d="M0 0H91L111 18V63L91 82 114 134H69L51 88H40V134H0ZM40 31V59H65L71 53V36L66 31Z"/>
+ <path id="A" fill-rule="evenodd" d="M0 134L36 0H98L130 134H88L84 113H46L40 134ZM51 85H79L67 29Z"/>
+ <path id="C" d="M20 0H95L111 18V46H70V36L65 31H48L42 37V97L48 103H65L70 98V86H111V115L93 134H20L0 114V21Z"/>
+ <g id="first"><use href="#Y"/><use href="#E" x="132"/><use href="#T" x="249"/><use href="#T" x="370"/><path d="M491 0H536V134H491Z"/></g>
+ <g id="second"><use href="#R"/><use href="#A" x="111"/><use href="#C" x="244"/><use href="#E" x="363"/><use href="#R" x="478"/></g>
+ <path id="star" d="M0-22L3-4 20 0 3 3 0 22-3 3-20 0-3-4Z" fill="white"/>
+</defs>
+<g transform="translate(104 42) rotate(-4 260 130) skewX(-13)" stroke-linejoin="round">
+<path d="M-92 22H65V42ZM-68 57H78V73ZM-38 93H83V103Z" fill="#43deff"/>
+<path d="M-61 170H57V186ZM-98 208H63V226ZM-70 248H102V263Z" fill="#ff3989"/>
+<g transform="translate(10 0)">
+<use href="#first" stroke="#111537" stroke-width="18" transform="translate(-1 10)"/>
+<use href="#first" stroke="#171836" stroke-width="14"/>
+<use href="#first" stroke="#228bd7" stroke-width="7" transform="translate(0 6)"/>
+<use href="#first" fill="url(#snow)" stroke="#fff" stroke-width="2"/>
+</g>
+<g transform="translate(-6 139) scale(.975 .94)">
+<use href="#second" stroke="#100e2c" stroke-width="17" transform="translate(0 12)"/>
+<use href="#second" stroke="#180e30" stroke-width="13"/>
+<use href="#second" stroke="#df3952" stroke-width="6" transform="translate(0 7)"/>
+<use href="#second" fill="url(#sun)" stroke="#fff099" stroke-width="2"/>
+</g>
+<path fill="#ff2580" d="M45 291L578 278 559 288Z"/>
+<use href="#star" x="167" y="1"/><use href="#star" x="521" y="137"/>
+</g></svg>

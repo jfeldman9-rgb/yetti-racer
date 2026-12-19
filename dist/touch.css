@@ -1,0 +1,52 @@
+html.touch,html.touch body{overscroll-behavior:none}
+html.touch #game{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html.touch #game button{touch-action:manipulation}
+html.touch #game.playing,html.touch #game.playing #flightPad *,#flightPad{touch-action:none}
+html.touch #game.playing #sound,html.touch #game.playing #full{display:none}
+#flightPad{
+ --pad-stick:clamp(104px,31vmin,160px);--pad-actions:clamp(116px,34vmin,176px);
+ --pad-gap:17px;--pad-floor:max(15px,calc(env(safe-area-inset-bottom,0px) + 5px));
+ position:absolute;inset:0;pointer-events:none;color:#6ef6ff;
+}
+@supports (height:1dvh){
+ #flightPad{--pad-stick:clamp(104px,min(31dvh,31vw),160px);--pad-actions:clamp(116px,min(34dvh,34vw),176px)}
+}
+@media(orientation:portrait){
+ #flightPad{--pad-gap:10px;--pad-stick:clamp(96px,30vw,160px);--pad-actions:clamp(110px,32.5vw,176px)}
+}
+#flightStick,#flightActions{position:absolute;bottom:var(--pad-floor);aspect-ratio:1}
+#flightStick{
+ left:max(var(--pad-gap),calc(env(safe-area-inset-left,0px) + 8px));width:var(--pad-stick);
+ pointer-events:auto;border-radius:50%;background:#07112bb3;border:2px solid #7cefffaa;
+ box-shadow:inset 0 0 15px #1acfff40,0 3px 14px #02061970;
+}
+#flightStick svg{position:absolute;inset:0;width:100%;height:100%;fill:currentColor;pointer-events:none}
+#flightStick i{
+ pointer-events:none;position:absolute;inset:32%;border-radius:50%;border:2px solid #e3ffff;
+ background:radial-gradient(ellipse at 43% 26%,#bcffff,#51e8ff 55%,#1361ac);
+ box-shadow:0 0 14px #45ffffb0,0 3px 5px #07042890;transition:transform .12s ease-out
+}
+#flightStick.pressed{border-color:#84f7ff}
+#flightStick.pressed i{transition:none}
+#flightActions{right:max(var(--pad-gap),calc(env(safe-area-inset-right,0px) + 8px));width:var(--pad-actions)}
+#flightActions button{
+ --glint:#79f4ff;--shine:#05c5fa52;
+ display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px;
+ position:absolute;aspect-ratio:1;pointer-events:auto;padding:0;border-radius:50%;
+ appearance:none;-webkit-appearance:none;border:2px solid var(--glint);background:linear-gradient(var(--shine),transparent 76%),#050b26e6;
+ box-shadow:0 3px 10px #05082075,0 0 10px var(--shine),inset 0 -3px var(--shine);
+ font:normal max(14px,calc(var(--pad-actions)*.116))/1 Sprint,Impact,sans-serif;letter-spacing:.028em;
+ text-shadow:0 1px 3px #02051c;filter:none;transition:none
+}
+#flightActions button *{pointer-events:none}
+#flightActions button svg{width:1.34em;height:1.17em;fill:var(--glint)}
+#flightActions [data-pad=boost]{width:53%;bottom:0;right:16%;font-size:calc(var(--pad-actions)*.134)}
+#flightActions [data-pad=boost] span{display:block;width:59%;height:4px;background:#354263;border-radius:5px;overflow:hidden;margin-top:2px}
+#flightActions [data-pad=boost] i{display:block;width:100%;height:100%;background:#63f7ff;transform-origin:left}
+#flightActions [data-pad=dash]{--glint:#ffdc32;--shine:#feb2136b;width:47%;right:0;top:0}
+#flightActions [data-pad=dash].spent svg,#flightActions b:empty{display:none}
+#flightActions [data-pad=drop]{--glint:#ff77af;--shine:#ff1e8069;width:41%;top:9%;left:0}
+#flightActions [data-pad=drop] span{display:flex;align-items:center;justify-content:center;font-size:.95em}
+#flightActions b{color:var(--glint);font-weight:normal;font-variant-numeric:tabular-nums}
+#flightActions button.spent{opacity:.72;--shine:#56617e45}
+#flightActions button.pressed{background-color:#30456f;box-shadow:0 0 17px var(--shine),inset 0 0 9px var(--glint)}

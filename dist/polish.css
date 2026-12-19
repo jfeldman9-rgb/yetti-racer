@@ -1,0 +1,211 @@
+/* Scene layers share the artwork's coordinate system, including on narrow phones. */
+html,body { overscroll-behavior:none; touch-action:none; height:100% }
+button { touch-action:manipulation; -webkit-tap-highlight-color:transparent }
+.art { background:linear-gradient(0deg,#06091e 0,transparent 10%),linear-gradient(90deg,#01051c88 0,#02072252 29%,transparent 49%);isolation:isolate }
+.poster { position:absolute;inset:0;z-index:-1;background:url(art/cover.webp) center / 100% 100% no-repeat }
+.beacon { position:absolute;width:6.4%;left:83.3%;bottom:21.4%;filter:drop-shadow(0 0 3px #ffac16) drop-shadow(0 0 12px #ff9c32c9);animation:float-cage 4s ease-in-out infinite }
+.beacon:before { content:"";background:radial-gradient(#ff8c40a1,transparent 67%);position:absolute;inset:-35% }
+.beacon svg { display:block;position:relative;overflow:visible }
+@keyframes float-cage {50%{transform:translateY(-3.5%)}}
+.intro p {margin:1.5vh 0 3.7vh}
+#touchHelp{position:absolute;inset:auto 0 0;height:var(--bar);display:flex;gap:1.6em;justify-content:center;align-items:center;font-size:clamp(12px,1.5vw,19px);color:#f0f5ff;background:#070b20;border-top:1px solid #77d0ff50;padding:0 12px env(safe-area-inset-bottom)}
+#touchHelp span:before{color:#65f5ff;content:"◆";margin-right:.55em;font-size:.78em}
+@media(min-aspect-ratio:21/10){
+ .poster{height:auto;aspect-ratio:1672/941;inset:50% 0 auto;transform:translateY(-48%)}
+}
+@media(max-aspect-ratio:7/5) and (orientation:landscape){
+ .poster{width:auto;aspect-ratio:1672/941;left:68%;right:auto;transform:translateX(-68%)}
+}
+@media(orientation:portrait){
+ .art{background:linear-gradient(0deg,#05091d 0,transparent 21%);height:46%}
+ .poster{height:100%;aspect-ratio:1672/941;left:100%;right:auto;transform:translateX(-100%)}
+ .intro{top:calc(72.5% - var(--bar)*.48)}.intro p{margin:1.5vh 0 2.4vh}
+ #touchHelp{display:grid;grid-template-columns:1fr 1fr;gap:.8em 1em;justify-items:start;align-content:center;padding:0 2.5vw env(safe-area-inset-bottom) 5vw;font-size:min(3.4vw,1.7vh)}
+}
+@media (max-aspect-ratio:7/10){.poster{left:94%;transform:translateX(-94%)}}
+#game .prev {left:max(2.3vw,env(safe-area-inset-left));top:max(3.4vh,env(safe-area-inset-top))}
+#game:not(.playing) nav{top:max(2.7vh,env(safe-area-inset-top));right:max(2.3vw,env(safe-area-inset-right))}
+#picker .power {text-wrap:pretty}
+#picker section { max-height:100% }
+#picker .portrait img { pointer-events:none }
+#picker button {touch-action:manipulation}
+#picker .trackDetails b {text-wrap:balance}
+.touch kbd {display:none}
+.touch #game.playing nav {position:absolute;inset:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) auto auto}
+.touch #game.playing #pause {width:clamp(39px,5.3vw,54px);background:#0c1136d9;backdrop-filter:none}
+#overlay {isolation:isolate}
+#overlay section {position:relative;display:flex;align-items:center;flex-direction:column;width:min(630px,90vw,85vh);padding:0;max-height:100%}
+#overlay:not(.finish) {padding-bottom:calc(var(--bar)*.92);background:radial-gradient(ellipse at center,#080d2af0,#0609249c)}
+#overlay .legend {font-size:clamp(12px,min(1.25vw,2.1vh),22px);color:#9af5ff}
+#overlay h2 {font-size:min(8.7vw,11vh);margin:.16em auto .22em}
+#overlay #quip {max-width:100%;font:600 clamp(14px,min(1.38vw,2.3vh),24px)/1.4 Arial,sans-serif;color:#eff6ff}
+#overlay #stats {background:linear-gradient(135deg,#172748b5,#080b2b91);border:1px solid #9ab9ff40;border-radius:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:3.5vh 0 4vh;width:95%;position:relative}
+#overlay #stats span{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5vh 0;font-size:clamp(11px,min(1.02vw,1.65vh),19px);white-space:nowrap;color:#b9cffa;letter-spacing:.07em}
+#overlay #stats span:not(:nth-child(3n+1)){border-left:1px solid #7584bd47}
+#overlay #stats span:nth-child(n+4){border-top:1px solid #7584bd47}
+#overlay #stats b {color:white;font:normal min(3vw,4.5vh)/1 Sprint,Impact;margin-top:.14em}
+#overlay #stats .record,#overlay #stats .record b {color:#ffdc46}
+#overlay #stats .rank b{color:#6fffff;text-transform:uppercase}
+#overlay #stats .hearts b {display:flex;align-items:center;height:1em;font-family:Arial;font-size:min(3vw,4.5vh)}
+.hearts svg{height:.68em;width:.75em;margin:0 .045em}
+#overlay #actions{display:flex;gap:1.5vh .9vw;flex-wrap:wrap;justify-content:center;align-items:center;width:100%}
+#overlay .action {font-size:min(2.62vw,4.4vh);padding:.44em 1.02em}
+#overlay .sub {border:1px solid #ffffff5c;color:#fff;line-height:1.15;background:#181c40ba;border-radius:8px;margin:0;font-size:min(1.4vw,2.25vh);padding:.95em 1.18em;white-space:nowrap}
+#overlay .sub:hover{background:#253066}
+#overlay #back {border:none;background:none;color:#d3d9f7;flex-basis:80%;padding:.42em;font-size:min(1.16vw,1.96vh)}
+#overlay.finish section{width:51%;padding:0 1.6vw 0 2.3vw}
+#overlay.finish h2 {font-size:min(6.5vw,11.3vh);white-space:nowrap}
+#overlay.finish{background:linear-gradient(90deg,#050820f5,#060827de 35%,#07112355 53%,transparent 68%)}
+#podium {position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.cheer{position:absolute;width:min(10vw,16vh);animation:victory 1.9s ease-in-out infinite;isolation:isolate}
+.cheer img {width:100%;display:block}
+.cheer .feather{z-index:-1;position:absolute;width:85%;left:70%;top:4%;transform-origin:8% 79%;animation:wingbeat .68s ease-in-out infinite}
+.cheer .left{left:14%;right:auto;transform-origin:8% 79%;scale:-1 1;animation-name:wingbeat}
+.cheer.hero{left:56.1%;bottom:25%}
+.cheer.pal{right:5.5%;bottom:29%;width:min(8vw,14vh);animation-delay:-.93s}
+.cheer.hovers .feather{animation:none;transform:rotate(7deg)}
+.lastWord{position:absolute;bottom:3.2%;left:57%;width:40%;display:flex;justify-content:center;align-items:center;gap:.5vw;animation:drive-in .56s .6s both cubic-bezier(.17,.89,.42,1.12)}
+.lastWord img{width:min(9.8vw,14.5vh);filter:drop-shadow(0 4px 6px #040524bd)}
+#bobQuote {background:white;color:#270c4b;font-size:clamp(13px,min(1.25vw,2.2vh),25px);border:2px solid #210e42;border-radius:1.25em;padding:.78em 1.1em;position:relative;box-shadow:0 4px 0 #28103f80;white-space:nowrap}
+#bobQuote:after {content:"";position:absolute;right:-.63em;top:52%;clip-path:polygon(0 0,100% 76%,0 100%);width:.8em;height:.78em;background:#fff}
+#bobQuote b {display:inline-block;color:#9325e9;text-transform:uppercase;font-size:.83em;margin-right:.42em}
+@keyframes drive-in { from {opacity:0;transform:translateX(100%)} }
+@keyframes victory {0%,100%{transform:translateY(1vh) rotate(7deg)}50%{transform:translateY(-2vh) rotate(-7deg)}}
+@keyframes wingbeat {0%,100%{transform:rotate(-10deg)}50%{transform:rotate(23deg)}}
+@media(orientation:portrait){
+ #overlay section,#overlay.finish section{width:100%;padding:0 3.8vw}
+ #overlay.finish{align-items:end;background:linear-gradient(transparent 40%,#060b24ed 51%,#060922 78%);padding-bottom:max(1.8vh,env(safe-area-inset-bottom))}
+ #overlay h2,#overlay.finish h2{font-size:min(12.5vw,6.2vh);margin:.13em 0 .19em}
+ #overlay .legend{font-size:min(3.05vw,1.45vh)}
+ #overlay #stats {margin:2.4vh auto 2.9vh;width:98%;border-radius:12px}
+ #overlay #stats span{padding:1.2vh .3em;font-size:min(2.8vw,1.43vh)}
+ #overlay #stats b,#overlay #stats .hearts b{font-size:min(7vw,3.1vh)}
+ #overlay #actions{gap:1.2vh 2vw}
+ #overlay #quip{font-size:min(3.5vw,1.8vh)}
+ #overlay .sub{font-size:min(3.55vw,1.65vh);padding:1em}
+ #overlay #back{font-size:min(3.65vw,1.75vh)}
+ #overlay:not(.finish) #again{margin:0 23% 1vh}
+ .cheer.hero {width:13vw;left:8%;bottom:65%}
+ .cheer.pal {width:12vw;right:7.6%;bottom:65%}
+ .lastWord {left:9%;width:82%;bottom:51.2%;gap:1.65vw}
+ .lastWord img {width:min(15vw,7.8vh)}
+ #bobQuote {font-size:min(3.36vw,1.66vh)}
+}
+@media (orientation:landscape) and (max-height:580px){
+ #game .intro{left:max(4vw,env(safe-area-inset-left));width:min(40vw,72vh)}
+ #overlay .legend{font-size:2.7vh}
+ #overlay section {width:min(93vw,136vh)}
+ #overlay #stats {margin:3vh 0 3.5vh;border-radius:12px}
+ #overlay #stats span {font-size:2.85vh}
+ #overlay #stats b,#overlay #stats .hearts b {font-size:5.6vh}
+ #overlay .action{font-size:5.2vh}
+ #overlay .sub {font-size:3vh}#overlay #back {font-size:2.8vh}
+ #overlay #quip{font-size:3.2vh}
+ #overlay.finish section {padding-left:max(2.6vw,env(safe-area-inset-left))}
+ #overlay.finish h2 {font-size:min(6.1vw,10.5vh)}
+ #bobQuote {font-size:min(1.54vw,2.9vh)}
+ #touchHelp {gap:1.3em;font-size:min(1.68vw,3vh)}
+}
+@media (prefers-reduced-motion:reduce){.cheer,.cheer .feather,.beacon{animation:none}}
+#overlay:not(.finish) #again {margin:0 27% .5vh}
+#overlay:not(.finish) .sub:not(#back){min-width:33%}
+@media (orientation:landscape) and (max-height:580px){
+ #overlay:not(.finish) #actions{gap:1.4vh 1vw}
+ #overlay:not(.finish) .sub:not(#back){min-width:27%}
+ #overlay:not(.finish) #again{margin:0}
+ #overlay:not(.finish) h2{font-size:10vh}
+}
+
+#game.playing .icon{backdrop-filter:none}
+#game.playing { isolation:isolate }
+#game.playing nav{z-index:3}
+#flightPad{z-index:2}
+#loading{z-index:5;text-align:center;padding:20px}
+#podium{z-index:1}
+#overlay .sub:focus-visible{background:#293767}
+@media(max-width:900px) and (orientation:landscape) {
+ #picker #roster .legend{font-size:min(1.55vw,3.25vh)}
+ #picker .prev,#picker .hints{font-size:clamp(11px,3.2vh,14px)!important}
+ #picker .rating,#picker #route, #picker .power {font-size:clamp(10px,2.95vh,14px)!important}
+ #picker .rating{min-height:12px}
+ #picker .difficulty,#picker .best{font-size:clamp(10px,2.92vh,14px)!important}
+ #picker .portrait span { font-size:clamp(10px,3.1vh,14px) }
+ #picker .showroom{height:57vh}
+ #picker #profile .action {font-size:clamp(17px,4.48vh,26px)!important}
+ #picker .power {line-height:1.22}
+ #picker .portrait{width:20vh;height:20vh}
+ #picker #ratings{margin:1vh auto 2vh 0;gap:.6vh}
+ #game #roster {gap:1vh;padding:1vh 0 3vh}
+ #game #overlay .sub{font-size:clamp(11px,3.3vh,14px)}
+}
+@media(orientation:portrait) and (max-height:720px) {
+ #overlay.finish section{padding-bottom:0}#overlay #stats{margin:1.6vh auto 2.1vh}
+ .intro p {margin:1.2vh 0 2vh}
+}
+@media (orientation:portrait) and (min-aspect-ratio:4/5) {
+ #game .art{height:42%}
+ #game .poster{width:100%;height:100%;aspect-ratio:auto}
+ #game .intro{top:calc(71% - var(--bar)*.5)}
+ #game #home h1{width:39vh}
+}
+
+/* The visible playing area shrinks while Safari's toolbar is on screen. */
+@supports (height:100dvh) {
+ @media (orientation:portrait) {
+  :root{--bar:clamp(92px,16dvh,155px)}
+  .intro h1{width:min(70vw,44dvh)}
+  #home .action,#picker .action,#overlay .action{font-size:min(6vw,3dvh)!important}
+  #coursesList{height:55dvh;gap:2dvh;margin:1dvh 0 2.8dvh}
+  #roster {padding:3dvh 0;gap:1dvh}
+  #roster .legend{margin-top:max(5dvh,env(safe-area-inset-top))}
+  #roster .showroom{height:65dvh;gap:1dvh}
+  #turntable{height:32dvh}
+  #profile .power{font-size:min(3.6vw,1.8dvh)}
+  #ratings{gap:.6dvh;margin:1dvh auto 2dvh}
+  .rating,#route{font-size:min(3.5vw,1.65dvh)}
+  #characters{margin-top:1.5dvh}
+  #overlay.finish h2{font-size:min(12.5vw,6.2dvh)}
+  #overlay #stats span{padding:1.2dvh .3em}
+  #overlay #stats b,#overlay #stats .hearts b{font-size:min(7vw,3.1dvh)}
+  #overlay #actions{gap:1.2dvh 2vw}
+  #overlay .sub{font-size:min(3.55vw,1.65dvh)}
+ }
+ @media (orientation:landscape) and (max-height:580px) {
+  #game .intro{width:min(40vw,72dvh)}
+  #picker section{width:min(86vw,191dvh)}
+  #coursesList{height:46dvh;margin:0 0 4.2dvh}
+  #picker #roster{padding:1dvh 0 3dvh;gap:1dvh}
+  #picker .showroom{height:57dvh}
+  #picker .portrait{width:20dvh;height:20dvh}
+  #picker #ratings{margin:1dvh auto 2dvh 0;gap:.6dvh}
+  #profile h2{font-size:6.7dvh}
+  #overlay section{width:min(93vw,136dvh)}
+  #overlay #stats{margin:2.7dvh 0 3.2dvh}
+  #overlay #stats b,#overlay #stats .hearts b{font-size:5.6dvh}
+  #overlay .action{font-size:5.2dvh}
+  #overlay.finish h2{font-size:min(6.1vw,10.5dvh)}
+  #overlay:not(.finish) h2{font-size:10dvh}
+ }
+}
+
+/* Keep the course label and start button separate from the pilot strip
+   when the browser bars leave a short landscape viewport. */
+@media (orientation:landscape) and (max-height:430px) {
+ #picker #roster .legend{align-self:flex-start;width:55%}
+ #picker .showroom{height:59dvh}
+ #picker #route {letter-spacing:.04em}
+ #picker #profile .power{min-height:2.5em}
+ #picker #roster #profile h2 {margin:.11em 0 .15em}
+ #picker #roster #ratings{margin:.85dvh auto 1.65dvh 0;gap:.45dvh}
+ #picker #profile #raceNow{padding:.48em 1.05em}
+ #picker #next{font-size:clamp(15px,4.6dvh,22px)!important}
+ #game #roster{gap:1.6dvh}
+ #picker .portrait{width:21dvh;height:21dvh}
+ #picker .trackDetails{width:91%}
+}
+@media(orientation:portrait) and (min-aspect-ratio:57/100) {
+ #game #home h1{width:40dvh}
+}
+@media(orientation:portrait) and (min-aspect-ratio:4/5) {
+ #game #home h1{width:36dvh}
+}

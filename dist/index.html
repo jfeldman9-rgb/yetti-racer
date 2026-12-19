@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Legend of Claudia: Yetti Racer</title>
+<meta name="theme-color" content="#06091d">
+<meta name="description" content="Race through a neon city, the Grand Canyon and Aurora Peaks to rescue Claudia. A 3D arcade racer.">
+<link rel="preload" as="image" href="art/cover.webp"><link rel="stylesheet" href="look.css"><link rel="stylesheet" href="polish.css"><link rel="stylesheet" href="touch.css"><link rel="stylesheet" href="cinema.css">
+<link rel="preload" as="image" href="art/track0.webp">
+<link rel="preload" as="image" href="art/track1.webp">
+<link rel="preload" as="image" href="art/track2.webp">
+<link rel="icon" href="art/shake.webp">
+</head>
+<body>
+<main id="game">
+<canvas id="world"></canvas><canvas id="hud"></canvas>
+<div id="home">
+ <div class="art">
+   <div class="poster">
+    <div class="beacon" role="img" aria-label="Claudia waits in a golden cage above the boulevard">
+     <svg viewBox="0 0 118 150" fill="none">
+      <defs>
+       <linearGradient id="brass" x1="0" y1="0" x2="1" y2="0">
+        <stop stop-color="#ff8a24"/><stop offset=".18" stop-color="#fff4a3"/><stop offset=".52" stop-color="#ffa536"/><stop offset=".76" stop-color="#fff8b1"/><stop offset="1" stop-color="#ff8814"/>
+       </linearGradient>
+       <radialGradient id="inside">
+        <stop stop-color="#ffed9c"/><stop offset=".6" stop-color="#bd4967"/><stop offset="1" stop-color="#341438"/>
+       </radialGradient>
+      </defs>
+      <g stroke="url(#brass)" stroke-width="3" stroke-linejoin="round">
+       <circle cx="59" cy="10" r="6"/>
+       <path d="M12 131V39L59 16l47 23v92Z" fill="url(#inside)"/>
+       <path d="M27 42v80h62V41M27 121l-14 11m76-11 16 11" stroke-width="1.5"/>
+       <path d="M10 38h98L59 15Z" fill="#672548"/>
+       <path d="M59 16 34 37m25-21 25 21m-25-21v21" stroke-width="2"/>
+       <image href="art/claudia.webp" x="20" y="37" width="78" height="93"/>
+       <path d="M21 40v92m12-92v92m11-92v92m30-92v92m11-92v92m12-92v92" stroke="#ffe392" stroke-width="1.6"/>
+       <path fill="#af5919" d="M6 36h106v6H6zM5 130h108v7H5zM12 139h94v3H12z"/>
+      </g>
+     </svg>
+    </div>
+   </div>
+ </div>
+ <section class="intro">
+  <h1><span class="legend">Legend of Claudia</span><img src="art/wordmark.svg" alt="Yetti Racer"></h1>
+  <p><strong>Finish first.</strong> Claudia’s cage opens automatically.</p>
+  <button class="action" id="start"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="currentColor" d="M3 2h2v24H3zM6 3h5v5H6zm10 0h5v5h-5zM11 8h5v5h-5zm10 0h5v5h-5zM6 13h5v5H6zm10 0h5v5h-5z"/><path stroke="currentColor" stroke-width="1.2" fill="none" d="M5 3h21v15H5z"/></svg><span>Start game</span><kbd>Enter</kbd></button>
+  <button id="shortcut"><span>Skip intro</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 3v18l10-9zm10 0v18l10-9z"/></svg></button>
+ </section>
+</div>
+<div id="touchHelp" hidden><span>Drag to fly</span><span>Hold boost</span><span>Dash through gold</span><span>Tap PAPI to drop</span></div>
+<div id="controls">
+ <div><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><em>or</em><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></span> <span>Steer, climb &amp; dive</span></div>
+ <div><kbd>Space</kbd> Boost</div><div><kbd>Shift</kbd> Dash</div><div><kbd>E</kbd> Drop PAPI</div><div><kbd>Esc</kbd> Pause</div>
+</div>
+<div id="picker" hidden>
+ <div class="pickBack"></div>
+ <button class="prev" id="previous"><kbd>Esc</kbd> Back</button>
+ <section id="courses" hidden>
+  <div class="legend">Yetti Racer</div>
+  <h2>Choose your course</h2>
+  <div id="coursesList" aria-label="Courses"></div>
+  <button class="action" id="next"><span>Choose Yetti</span><kbd>Enter</kbd></button>
+  <div class="hints">Use the arrow keys or click a course</div>
+ </section>
+ <section id="roster" hidden>
+  <div class="legend">Choose your Yetti</div>
+  <div class="showroom">
+   <div id="turntable"><div class="platform"></div><canvas id="model" aria-label="3D Yetti preview, drag to rotate"></canvas>
+    <button class="spin" id="spin" aria-label="Rotate Yetti"><svg viewBox="0 0 32 22"><path d="M5 13C-6 2 32-1 30 10c-.5 7-15 8-20 6l4-4m-4 4 4 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Rotate</button>
+   </div>
+   <div id="profile">
+    <div id="route"></div><h2 id="racerName"></h2>
+    <div class="power"><b id="perk"></b> <span id="detail"></span></div>
+    <div id="ratings"></div>
+    <button class="action" id="raceNow"><span>Start race</span><kbd>Enter</kbd></button>
+   </div>
+  </div>
+  <div id="characters" aria-label="Yettis"></div>
+ </section>
+</div>
+<div id="podium" hidden aria-hidden="true">
+ <div class="cheer hero"><img class="feather left" src="art/wing.webp"><img class="feather right" src="art/wing.webp"><img id="heroBody" src="art/front0.webp"></div>
+ <div class="cheer pal"><img class="feather left" src="art/wing.webp"><img class="feather right" src="art/wing.webp"><img id="palBody" src="art/front1.webp"></div>
+ <div class="lastWord"><div id="bobQuote"><b>Bob</b> Why is my car purple?</div><img src="art/bob.webp" alt=""></div>
+</div>
+<div id="overlay" hidden>
+ <section>
+ <div class="legend" id="status"></div><h2 id="headline"></h2>
+ <div id="quip"></div>
+ <div id="stats"></div>
+ <div id="actions">
+ <button class="action" id="again"><span>Play again</span><kbd>Enter</kbd></button>
+ <button class="sub" id="restart">Restart race</button>
+ <button class="sub" id="reselect">Change course</button><button class="sub" id="back">Title screen</button>
+ </div>
+ </section>
+</div>
+<nav>
+ <button class="icon" id="pause" aria-label="Pause race" title="Pause (Esc)" hidden><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
+ <button class="icon" id="sound" aria-label="Mute sound" title="Sound (M)"><svg viewBox="0 0 24 24"><path d="M3 9H6L12 4V20L6 15H3Z" fill="currentColor" stroke-width="1"/><path class="waves" d="M15.5 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="off" d="M16 9l6 6m-6 0 6-6"/></svg></button>
+ <button class="icon" id="full" aria-label="Toggle fullscreen" title="Fullscreen (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M4 15V20H9M15 20H20V15"/></svg></button>
+</nav>
+<div id="loading" hidden>Getting the Yettis ready…</div>
+<dialog id="theater" aria-label="Opening movie">
+ <video playsinline webkit-playsinline disablepictureinpicture preload="none" id="movie"></video>
+ <div id="filmBar">
+  <button id="filmPause" aria-label="Pause" title="Play / pause (Space)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pauseIcon" d="M5 3h5v18H5zm9 0h5v18h-5z"/><path class="playIcon" d="M6 3v18l15-9z"/></svg></button>
+  <button id="filmSound" aria-label="Mute" title="Sound (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2z"/><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="wave" d="M16 9q3 3 0 6m3-9q6 6 0 12"/><path class="cross" d="m16 9 6 6m-6 0 6-6"/></g></svg></button>
+  <button id="filmCC" aria-label="Captions" aria-pressed="true" title="Captions (C)">CC</button>
+  <button id="skipFilm" title="Skip (Esc or Enter)"><span>Skip intro</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18l13-9zM17 4h3v16h-3z"/></svg></button>
+ </div>
+ <button id="playFilm" hidden>Play intro</button>
+ <div id="caption" aria-live="off"></div><div id="progress"></div>
+</dialog>
+</main>
+<script src="audio.js"></script><script src="race.js"></script><script src="realms.js"></script><script src="world.js"></script><script src="garage.js"></script><script src="touch.js"></script><script src="flight.js"></script><script src="gas.js"></script><script src="cues.js"></script><script src="voice-index.js"></script><script src="voices.js"></script><script src="cinema.js"></script><script src="game.js"></script>
+</body></html>
